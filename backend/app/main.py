@@ -7,6 +7,7 @@ from app.models.document import Document
 
 from app.routers.auth import router as auth_router
 from app.routers.documents import router as documents_router
+from app.routers.chat import router as chat_router
 
 
 app = FastAPI(
@@ -27,6 +28,7 @@ Base.metadata.create_all(bind=engine)
 
 app.include_router(auth_router)
 app.include_router(documents_router)
+app.include_router(chat_router)
 
 
 @app.get("/")

@@ -26,4 +26,23 @@ export async function uploadDocument(file: File) {
   return response.data;
 }
 
+export interface ChatHistoryItem {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export async function sendChatMessage(
+  documentIds: number[],
+  message: string,
+  history: ChatHistoryItem[]
+) {
+  const response = await api.post("/chat/messages", {
+    document_ids: documentIds,
+    message,
+    history,
+  });
+
+  return response.data;
+}
+
 export default api;

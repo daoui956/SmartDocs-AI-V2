@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import api, { uploadDocument } from "../services/api";
+import ChatModule from "../components/ChatModule";
 
 import {
   LayoutDashboard,
@@ -178,7 +179,7 @@ export default function Dashboard() {
     setActivePage(page);
     setSidebarOpen(false);
 
-    if (page === "documents") {
+    if (page === "documents" || page === "chat") {
       loadDocuments();
     }
   }
@@ -670,6 +671,15 @@ export default function Dashboard() {
               )}
             </div>
           </div>
+
+        ) : activePage === "chat" ? (
+
+          /* AI CHAT PAGE */
+          <ChatModule
+            documents={documents}
+            loading={loadingDocuments}
+            onReload={loadDocuments}
+          />
 
         ) : (
 
